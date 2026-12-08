@@ -5,54 +5,76 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ali Crypto Exchange</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#080d18;color:white;
+ margin:0;
+ background:#080d18;
+ color:white;
  font-family:Arial,sans-serif;
 }
 header{
- background:#111a2b;padding:20px 7%;
- display:flex;justify-content:space-between;
- align-items:center;flex-wrap:wrap;gap:15px;
+ background:#111a2b;
+ padding:20px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
 }
-.logo{font-size:23px;font-weight:bold;color:#39d5a0}
+.logo{font-size:22px;color:#39d5a0;font-weight:bold}
 button{
- background:#39d5a0;color:#06130f;
- border:0;padding:12px 20px;
- border-radius:8px;font-weight:bold;
- cursor:pointer;margin:5px;
+ background:#39d5a0;
+ color:#06130f;
+ border:0;
+ padding:13px 20px;
+ border-radius:8px;
+ cursor:pointer;
+ font-weight:bold;
+ margin:5px;
 }
 button:hover{opacity:.85}
-.secondary{background:#24334b;color:white}
-.container{max-width:1100px;margin:35px auto;padding:20px}
+.secondary{background:#26364d;color:white}
+.container{max-width:1000px;margin:35px auto;padding:20px}
 .card{
- background:#121d30;padding:25px;
- border-radius:14px;margin:15px 0;
+ background:#121d30;
+ padding:25px;
+ border-radius:14px;
+ margin-bottom:20px;
  border:1px solid #263650;
 }
 input{
- display:block;width:100%;padding:14px;
- margin:12px 0;background:#081323;
+ display:block;
+ width:100%;
+ padding:14px;
+ margin:13px 0;
+ background:#081323;
  border:1px solid #35465f;
- border-radius:8px;color:white;
+ border-radius:8px;
+ color:white;
 }
 h1,h2{color:#39d5a0}
+.hidden{display:none}
+.muted{color:#9aabc2}
 .grid{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
  gap:15px;
 }
-.price{font-size:24px;font-weight:bold}
-.muted{color:#9aabc2}
-.hidden{display:none}
-footer{text-align:center;padding:30px;color:#8290a5}
+.price{font-size:23px;font-weight:bold}
+a{color:#39d5a0;cursor:pointer}
+#message{padding:12px;color:#39d5a0}
+footer{text-align:center;padding:25px;color:#8493a8}
 </style>
 </head>
+
 <body>
 
 <header>
- <div class="logo">Ali CRYPTO</div>
- <div id="nav">
+ <div class="logo">ALI CRYPTO EXCHANGE</div>
+ <div id="navigation">
   <button onclick="showPage('home')">Home</button>
   <button onclick="showPage('login')">Login</button>
   <button onclick="showPage('signup')">Sign Up</button>
@@ -64,53 +86,53 @@ footer{text-align:center;padding:30px;color:#8290a5}
 <section id="home">
  <div class="card">
   <h1>Welcome to Ali Crypto Exchange</h1>
-  <p class="muted">Your digital cryptocurrency dashboard.</p>
+  <p class="muted">Your cryptocurrency account dashboard.</p>
   <button onclick="showPage('signup')">Create Account</button>
   <button class="secondary" onclick="showPage('login')">Login</button>
  </div>
 
- <h2>Markets</h2>
+ <h2>Crypto Markets</h2>
  <div class="grid">
   <div class="card">
-   <h3>Bitcoin (BTC)</h3>
+   <h3>Bitcoin</h3>
    <p class="price">BTC</p>
-   <p class="muted">Market price unavailable</p>
+   <p class="muted">Live prices not connected</p>
   </div>
   <div class="card">
-   <h3>Ethereum (ETH)</h3>
+   <h3>Ethereum</h3>
    <p class="price">ETH</p>
-   <p class="muted">Market price unavailable</p>
+   <p class="muted">Live prices not connected</p>
   </div>
   <div class="card">
-   <h3>Solana (SOL)</h3>
+   <h3>Solana</h3>
    <p class="price">SOL</p>
-   <p class="muted">Market price unavailable</p>
+   <p class="muted">Live prices not connected</p>
   </div>
  </div>
 </section>
 
 <section id="signup" class="hidden">
  <div class="card">
-  <h2>Create Account</h2>
-  <input id="newName" placeholder="Full Name">
-  <input id="newEmail" type="email" placeholder="Email Address">
-  <input id="newPassword" type="password" placeholder="Password">
-  <button onclick="demoSignup()">Create Account (Demo)</button>
-  <p>Already registered?
-   <a href="#" onclick="showPage('login')" style="color:#39d5a0">Login</a>
+  <h2>Create Your Account</h2>
+  <input id="name" placeholder="Full Name">
+  <input id="email" type="email" placeholder="Email Address">
+  <input id="password" type="password" placeholder="Password (8 characters minimum)">
+  <button id="signupBtn" onclick="signup()">Create Account</button>
+  <p class="muted">Already have an account?
+   <a onclick="showPage('login')">Login</a>
   </p>
-  <p class="muted">Demo only. Do not enter real passwords.</p>
  </div>
 </section>
 
 <section id="login" class="hidden">
  <div class="card">
-  <h2>Login</h2>
+  <h2>Login to Your Account</h2>
   <input id="loginEmail" type="email" placeholder="Email Address">
   <input id="loginPassword" type="password" placeholder="Password">
-  <button onclick="demoLogin()">Login (Demo)</button>
-  <p>New user?
-   <a href="#" onclick="showPage('signup')" style="color:#39d5a0">Create Account</a>
+  <button id="loginBtn" onclick="login()">Login</button>
+  <p><a onclick="forgotPassword()">Forgot Password?</a></p>
+  <p class="muted">Don't have an account?
+   <a onclick="showPage('signup')">Sign Up</a>
   </p>
  </div>
 </section>
@@ -118,61 +140,222 @@ footer{text-align:center;padding:30px;color:#8290a5}
 <section id="dashboard" class="hidden">
  <div class="card">
   <h1>My Dashboard</h1>
-  <h3 id="welcome"></h3>
-  <p class="muted">Your demo account is active.</p>
+  <h3 id="userName">Welcome!</h3>
+  <p id="userEmail" class="muted"></p>
   <div class="grid">
    <div class="card">
-    <h3>Wallet Balance</h3>
-    <p class="price">Demo only</p>
+    <h3>Account Status</h3>
+    <p class="price">Active</p>
    </div>
    <div class="card">
-    <h3>Account Status</h3>
-    <p class="price">Demo</p>
+    <h3>Trading</h3>
+    <p class="price">Not Activated</p>
    </div>
   </div>
-  <button onclick="demoLogout()">Logout</button>
+  <p class="muted">Your account is connected. Trading and wallet services are not active.</p>
+  <button onclick="logout()">Logout</button>
  </div>
 </section>
+
+<section id="reset" class="hidden">
+ <div class="card">
+  <h2>Change Password</h2>
+  <input id="newPassword" type="password" placeholder="Enter New Password">
+  <button onclick="changePassword()">Update Password</button>
+ </div>
+</section>
+
+<p id="message"></p>
 
 </div>
 
 <footer>
  Ali Crypto Exchange © 2026
- <p>Demonstration website. No real trading or deposits.</p>
+ <p>Account access demonstration. No real-money trading enabled.</p>
 </footer>
 
 <script>
+const SUPABASE_URL =
+"https://ihxpfrkgcfvqpuuqjymj.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_XqdCrP16dMrjI77dBmc8kQ_J1KsKt55";
+
+const db = supabase.createClient(
+ SUPABASE_URL,
+ SUPABASE_KEY
+);
+
 function showPage(page){
- document.querySelectorAll('.container section')
- .forEach(s=>s.classList.add('hidden'));
- document.getElementById(page).classList.remove('hidden');
+ document.querySelectorAll(".container section")
+ .forEach(s=>s.classList.add("hidden"));
+
+ document.getElementById(page).classList.remove("hidden");
+ document.getElementById("message").textContent="";
 }
 
-function demoSignup(){
- let name=document.getElementById('newName').value.trim();
- let email=document.getElementById('newEmail').value.trim();
- let password=document.getElementById('newPassword').value;
+function message(text){
+ document.getElementById("message").textContent=text;
+}
+
+async function signup(){
+ const name=document.getElementById("name").value.trim();
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
 
  if(!name || !email || !password){
-  alert('Please fill all fields');
+  message("Please fill all fields.");
   return;
  }
+
  if(password.length<8){
-  alert('Password must be at least 8 characters');
+  message("Password must be at least 8 characters.");
   return;
  }
- alert('This is a frontend demo. Secure account registration is not connected yet.');
+
+ const btn=document.getElementById("signupBtn");
+ btn.disabled=true;
+ btn.textContent="Creating account...";
+
+ const {data,error}=await db.auth.signUp({
+  email:email,
+  password:password,
+  options:{
+   data:{full_name:name}
+  }
+ });
+
+ btn.disabled=false;
+ btn.textContent="Create Account";
+
+ if(error){
+  message(error.message);
+  return;
+ }
+
+ if(data.session){
+  await loadDashboard(data.session.user);
+ }else{
+  message("Account created! Please verify your email before logging in.");
+ }
 }
 
-function demoLogin(){
- alert('Demo login is not connected to a real account database yet.');
+async function login(){
+ const email=document.getElementById("loginEmail").value.trim();
+ const password=document.getElementById("loginPassword").value;
+
+ if(!email || !password){
+  message("Enter email and password.");
+  return;
+ }
+
+ const btn=document.getElementById("loginBtn");
+ btn.disabled=true;
+ btn.textContent="Logging in...";
+
+ const {data,error}=await db.auth.signInWithPassword({
+  email:email,
+  password:password
+ });
+
+ btn.disabled=false;
+ btn.textContent="Login";
+
+ if(error){
+  message(error.message);
+  return;
+ }
+
+ await loadDashboard(data.user);
 }
 
-function demoLogout(){
- showPage('home');
+async function loadDashboard(user){
+ document.getElementById("userEmail").textContent=user.email || "";
+ document.getElementById("userName").textContent=
+ user.user_metadata?.full_name
+ ? "Welcome, "+user.user_metadata.full_name
+ : "Welcome!";
+
+ showPage("dashboard");
+ document.getElementById("navigation").innerHTML=
+ '<button onclick="showPage(\'dashboard\')">Dashboard</button>';
 }
 
-showPage('home');
+async function logout(){
+ const {error}=await db.auth.signOut();
+
+ if(error){
+  message(error.message);
+  return;
+ }
+
+ document.getElementById("navigation").innerHTML=
+ '<button onclick="showPage(\'home\')">Home</button>'+
+ '<button onclick="showPage(\'login\')">Login</button>'+
+ '<button onclick="showPage(\'signup\')">Sign Up</button>';
+
+ showPage("home");
+ message("You have logged out.");
+}
+
+async function forgotPassword(){
+ const email=prompt("Enter your registered email address:");
+
+ if(!email)return;
+
+ const {error}=await db.auth.resetPasswordForEmail(email,{
+  redirectTo:window.location.origin+window.location.pathname
+ });
+
+ if(error){
+  message(error.message);
+ }else{
+  message("Password reset email sent. Check your inbox.");
+ }
+}
+
+async function changePassword(){
+ const password=document.getElementById("newPassword").value;
+
+ if(password.length<8){
+  message("Password must be at least 8 characters.");
+  return;
+ }
+
+ const {error}=await db.auth.updateUser({
+  password:password
+ });
+
+ if(error){
+  message(error.message);
+ }else{
+  message("Password updated successfully.");
+  showPage("dashboard");
+ }
+}
+
+db.auth.onAuthStateChange((event,session)=>{
+ if(event==="PASSWORD_RECOVERY"){
+  showPage("reset");
+ }
+});
+
+async function checkSession(){
+ const {data,error}=await db.auth.getSession();
+
+ if(error){
+  message(error.message);
+  return;
+ }
+
+ if(data.session){
+  await loadDashboard(data.session.user);
+ }else{
+  showPage("home");
+ }
+}
+
+checkSession();
 </script>
 
 </body>
