@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ali Crypto Exchange</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080d18;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ background:#111a2b;padding:20px 7%;
+ display:flex;justify-content:space-between;
+ align-items:center;flex-wrap:wrap;gap:15px;
+}
+.logo{font-size:23px;font-weight:bold;color:#39d5a0}
+button{
+ background:#39d5a0;color:#06130f;
+ border:0;padding:12px 20px;
+ border-radius:8px;font-weight:bold;
+ cursor:pointer;margin:5px;
+}
+button:hover{opacity:.85}
+.secondary{background:#24334b;color:white}
+.container{max-width:1100px;margin:35px auto;padding:20px}
+.card{
+ background:#121d30;padding:25px;
+ border-radius:14px;margin:15px 0;
+ border:1px solid #263650;
+}
+input{
+ display:block;width:100%;padding:14px;
+ margin:12px 0;background:#081323;
+ border:1px solid #35465f;
+ border-radius:8px;color:white;
+}
+h1,h2{color:#39d5a0}
+.grid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+ gap:15px;
+}
+.price{font-size:24px;font-weight:bold}
+.muted{color:#9aabc2}
+.hidden{display:none}
+footer{text-align:center;padding:30px;color:#8290a5}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">Ali CRYPTO</div>
+ <div id="nav">
+  <button onclick="showPage('home')">Home</button>
+  <button onclick="showPage('login')">Login</button>
+  <button onclick="showPage('signup')">Sign Up</button>
+ </div>
+</header>
+
+<div class="container">
+
+<section id="home">
+ <div class="card">
+  <h1>Welcome to Ali Crypto Exchange</h1>
+  <p class="muted">Your digital cryptocurrency dashboard.</p>
+  <button onclick="showPage('signup')">Create Account</button>
+  <button class="secondary" onclick="showPage('login')">Login</button>
+ </div>
+
+ <h2>Markets</h2>
+ <div class="grid">
+  <div class="card">
+   <h3>Bitcoin (BTC)</h3>
+   <p class="price">BTC</p>
+   <p class="muted">Market price unavailable</p>
+  </div>
+  <div class="card">
+   <h3>Ethereum (ETH)</h3>
+   <p class="price">ETH</p>
+   <p class="muted">Market price unavailable</p>
+  </div>
+  <div class="card">
+   <h3>Solana (SOL)</h3>
+   <p class="price">SOL</p>
+   <p class="muted">Market price unavailable</p>
+  </div>
+ </div>
+</section>
+
+<section id="signup" class="hidden">
+ <div class="card">
+  <h2>Create Account</h2>
+  <input id="newName" placeholder="Full Name">
+  <input id="newEmail" type="email" placeholder="Email Address">
+  <input id="newPassword" type="password" placeholder="Password">
+  <button onclick="demoSignup()">Create Account (Demo)</button>
+  <p>Already registered?
+   <a href="#" onclick="showPage('login')" style="color:#39d5a0">Login</a>
+  </p>
+  <p class="muted">Demo only. Do not enter real passwords.</p>
+ </div>
+</section>
+
+<section id="login" class="hidden">
+ <div class="card">
+  <h2>Login</h2>
+  <input id="loginEmail" type="email" placeholder="Email Address">
+  <input id="loginPassword" type="password" placeholder="Password">
+  <button onclick="demoLogin()">Login (Demo)</button>
+  <p>New user?
+   <a href="#" onclick="showPage('signup')" style="color:#39d5a0">Create Account</a>
+  </p>
+ </div>
+</section>
+
+<section id="dashboard" class="hidden">
+ <div class="card">
+  <h1>My Dashboard</h1>
+  <h3 id="welcome"></h3>
+  <p class="muted">Your demo account is active.</p>
+  <div class="grid">
+   <div class="card">
+    <h3>Wallet Balance</h3>
+    <p class="price">Demo only</p>
+   </div>
+   <div class="card">
+    <h3>Account Status</h3>
+    <p class="price">Demo</p>
+   </div>
+  </div>
+  <button onclick="demoLogout()">Logout</button>
+ </div>
+</section>
+
+</div>
+
+<footer>
+ Ali Crypto Exchange © 2026
+ <p>Demonstration website. No real trading or deposits.</p>
+</footer>
+
+<script>
+function showPage(page){
+ document.querySelectorAll('.container section')
+ .forEach(s=>s.classList.add('hidden'));
+ document.getElementById(page).classList.remove('hidden');
+}
+
+function demoSignup(){
+ let name=document.getElementById('newName').value.trim();
+ let email=document.getElementById('newEmail').value.trim();
+ let password=document.getElementById('newPassword').value;
+
+ if(!name || !email || !password){
+  alert('Please fill all fields');
+  return;
+ }
+ if(password.length<8){
+  alert('Password must be at least 8 characters');
+  return;
+ }
+ alert('This is a frontend demo. Secure account registration is not connected yet.');
+}
+
+function demoLogin(){
+ alert('Demo login is not connected to a real account database yet.');
+}
+
+function demoLogout(){
+ showPage('home');
+}
+
+showPage('home');
+</script>
+
+</body>
+</html>
